@@ -1,0 +1,211 @@
+today is a very special day, and I made
+      something just for you.
+    </p>
+
+    <button onclick="openSurprise()">
+      Open your surprise ♡
+    </button>
+
+    <p class="small">Made with love ✨</p>
+  </div>
+</section>
+
+<!-- Main birthday page -->
+<section class="page hidden" id="main">
+  <div class="card">
+
+    <div class="emoji">🎂</div>
+
+    <h1>Happy Birthday ♡</h1>
+
+    <h2>To someone wonderful</h2>
+
+    <p>
+      Another year, another chapter,
+      and countless beautiful moments
+      waiting ahead of you.
+    </p>
+
+    <button onclick="showLetter()">
+      There's something I want to tell you 💌
+    </button>
+
+    <div id="letter" class="hidden">
+
+      <div class="letter">
+Dear friend,
+
+First of all, happy birthday!
+
+I honestly don't know where to begin,
+but I want you to know that I'm genuinely
+glad our paths crossed.
+
+It's funny how someone you meet online
+can become one of ur best friends ever
+
+Even though we are miles apart,
+and even though we've never met in person,
+I truly appreciate the friendship we've built.
+
+I hope this new chapter of your life
+brings you happiness, peace,
+wonderful opportunities, and memories
+that you'll cherish forever.
+
+Never forget that you deserve best things
+and that there are people who appreciate
+having you around.. as me 
+
+Thank u for being the only person who listens to me, understands me . 
+for being the only person I feel comfort to talk with
+
+Thank you for being part of my life, almost the best one... 
+
+I wish you the happiest birthday ever 🫂.
+
+      </div>
+
+      <div class="signature">
+        From your friend,  𝓙𝓪𝔀𝓪𝓭  ♡
+      </div>
+
+      <button onclick="showFinal()">
+        One last thing... ✨
+      </button>
+    </div>
+
+    <div id="final" class="hidden">
+      <div class="emoji">💗</div>
+      <h2>Here's to you!</h2>
+      <p>
+        May your smile never fade,
+        your dreams come closer,
+        and your coming years be
+        kinder than the last.
+      </p>
+      <h1>Happy Birthday! 🎉</h1>
+      <p>You're appreciated. Never forget that. ♡</p>
+    </div>
+
+    <footer>
+      A tiny website for a special friend.
+    </footer>
+  </div>
+</section>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">
+  ♫ Play music
+</button>
+
+<script>
+let audioContext;
+let musicPlaying = false;
+let musicTimer;
+let noteIndex = 0;
+
+// Original gentle instrumental melody
+const notes = [
+  261.63, 329.63, 392.00, 329.63,
+  293.66, 349.23, 440.00, 349.23,
+  261.63, 329.63, 392.00, 523.25,
+  440.00, 392.00, 329.63, 293.66
+];
+
+function playNote(freq) {
+  if (!audioContext) return;
+
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.055, audioContext.currentTime + 0.12
+  );
+  gain.gain.exponentialRampToValueAtTime(
+    0.0001, audioContext.currentTime + 1.1
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audioContext.destination);
+
+  oscillator.start();
+  oscillator.stop(audioContext.currentTime + 1.2);
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    clearInterval(musicTimer);
+    musicPlaying = false;
+    document.getElementById("musicButton").textContent =
+      "♫ Play music";
+    return;
+  }
+
+  audioContext = audioContext ||
+    new (window.AudioContext || window.webkitAudioContext)();
+
+  audioContext.resume();
+
+  musicPlaying = true;
+  document.getElementById("musicButton").textContent =
+    "♫ Pause music";
+
+  playNote(notes[noteIndex++ % notes.length]);
+
+  musicTimer = setInterval(() => {
+    playNote(notes[noteIndex++ % notes.length]);
+  }, 650);
+}
+
+function openSurprise() {
+  document.getElementById("welcome").classList.add("hidden");
+  document.getElementById("main").classList.remove("hidden");
+  createHearts();
+}
+
+function showLetter() {
+  document.getElementById("letter").classList.remove("hidden");
+}
+
+function showFinal() {
+  document.getElementById("final").classList.remove("hidden");
+  createHearts();
+}
+
+function createHearts() {
+  const symbols = ["🫂", "♥️", "✨", "🌸"];
+
+  for (let i = 0; i < 22; i++) {
+    const heart = document.createElement("span");
+
+    heart.className = "float";
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration =
+      (5 + Math.random() * 6) + "s";
+
+    heart.style.fontSize =
+      (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 12000);
+  }
+}
+
+// Occasional floating decorations
+setInterval(() => {
+  if (!document.getElementById("main").classList.contains("hidden")) {
+    createHearts();
+  }
+}, 8000);
+</script>
+
+</body>
+</html>
